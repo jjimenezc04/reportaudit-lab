@@ -1,0 +1,22 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/TU-USUARIO/reportaudit-lab/vex/2026-001",
+  "author": "Jorge Jimenez <jjimenez04@alu.ucam.edu>",
+  "timestamp": "2026-10-01T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-56326"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/Jinja2@3.1.2"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "ReportAudit utiliza Jinja2 como dependencia transitiva de Flask, pero no utiliza la funcionalidad de sandbox de plantillas afectada por esta vulnerabilidad. La aplicación no renderiza plantillas Jinja2. En app/servicio.py las respuestas se generan mediante jsonify, por lo que el código vulnerable no forma parte de la ruta de ejecución de la aplicación. Por este motivo, CVE-2024-56326 no es explotable en el contexto actual de ReportAudit."
+    }
+  ]
+}
